@@ -1,5 +1,45 @@
 {
     "CVars": {
-        "gControlNav": 1
+        "gAdvancedResolution": {
+            "AspectRatioX": 0.0,
+            "AspectRatioY": 0.0,
+            "Enabled": 1,
+            "UIComboItem": {
+                "AspectRatio": 0
+            }
+        },
+        "gBetterResultPortraits": 1,
+        "gControlNav": 1,
+        "gControllers": {
+        },
+        "gDisableLod": 1,
+        "gDisableRubberbanding": 1,
+        "gEnhancements": {
+            "Mods": {
+                "AlternateAssets": 1
+            }
+        },
+        "gForceCursorVisibility": 0,
+        "gFreecam": 0,
+        "gMainMusicVolume": 1.0,
+        "gMatchRefreshRate": 0,
+        "gNoCulling": 0,
+        "gOpenMenu": 0,
+        "gSdlWindowedFullscreen": 0,
+        "gSettings": {
+            "Menu": {
+                "ActiveHeader": "Settings",
+                "EnhancementsSidebarSection": "Rulesets",
+                "SettingsSidebarSection": "Graphics"
+            }
+        },
+        "gVsyncEnabled": 0
+    },
+    "Window": {
+        "AudioBackend": "sdl",
+        "Backend": {
+            "Id": 1,
+            "Name": "OpenGL"
+        }
     }
 }
