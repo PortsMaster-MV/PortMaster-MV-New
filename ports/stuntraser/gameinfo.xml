@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gameList>
+  <game>
+    <path>./Stuntraser.sh</path>
+    <name>Stuntraser</name>
+    <desc>Native Stunt Race FX port targeting 60 FPS with scaling to fill widescreen displays. Includes smoother course selection and optimized forest rendering on King’s Forest.</desc>
+    <developer>Jeffrey Wilbur / Strut B</developer>
+    <releasedate>20261128T000000</releasedate>
+    <genre>Racing</genre>
+    <image>./stuntraser/cover.png</image>
+  </game>
+</gameList>

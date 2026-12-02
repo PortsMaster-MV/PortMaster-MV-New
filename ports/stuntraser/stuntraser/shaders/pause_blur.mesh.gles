@@ -1,0 +1,349 @@
+#version 320 es
+precision mediump float;
+precision highp int;
+
+layout(location = 15) in highp vec3 stun_clip;
+layout(binding = 0, std140) uniform D
+{
+    highp vec4 f[8];
+    ivec4 i[8];
+} nshvc_u;
+
+layout(binding = 1) uniform highp usampler2D stun_words;
+
+layout(binding = 12) uniform highp sampler2D nshvc_aux;
+layout(binding = 11) uniform highp sampler2D nshvc_sub;
+layout(binding = 5) uniform highp usampler2D nshvc_index;
+layout(binding = 3) uniform highp sampler2D nshvc_palette;
+layout(binding = 2) uniform highp sampler2D nshvc_tex;
+
+layout(location = 2) in highp vec2 nshvc_p_raw;
+#define nshvc_p (nshvc_p_raw * gl_FragCoord.w)
+layout(location = 1) in highp vec4 nshvc_colour;
+layout(location = 0) in highp vec2 nshvc_uv;
+layout(location = 0) out highp vec4 nshvc_out;
+
+highp vec2 nshvc_half(highp vec2 p)
+{
+    if ((int(nshvc_u.f[1].z) & 32769) != 32769)
+    {
+        return vec2(0.0);
+    }
+    highp vec2 a = dFdx(p);
+    highp vec2 b = dFdy(p);
+    return (mat2(vec2(b.y, -a.y), vec2(-b.x, a.x)) * vec2(-0.5, 0.0)) / vec2((a.x * b.y) - (b.x * a.y));
+}
+
+highp float nshvc_input(int i)
+{
+    return nshvc_u.f[4 + (i / 4)][i % 4];
+}
+
+int nshvc_row_palette()
+{
+    if (nshvc_u.i[7].x > 0)
+    {
+        return nshvc_u.i[7].x - 1;
+    }
+    int r = clamp(int(floor(nshvc_p.y)), 0, int(nshvc_u.f[1].y) - 1);
+    int k = nshvc_u.i[7].w + (r * 2);
+    int first = int(texelFetch(stun_words, ivec2(int(k) & 1023, int(k) >> 10), 0).r);
+    int n = int(texelFetch(stun_words, ivec2(int(k + 1) & 1023, int(k + 1) >> 10), 0).r);
+    int pal = int(texelFetch(stun_words, ivec2(int(first + 1) & 1023, int(first + 1) >> 10), 0).r);
+    for (int i = 1; i < n; i++)
+    {
+        if (nshvc_p.x >= float(int(texelFetch(stun_words, ivec2(int(first + (i * 2)) & 1023, int(first + (i * 2)) >> 10), 0).r)))
+        {
+            pal = int(texelFetch(stun_words, ivec2(int((first + (i * 2)) + 1) & 1023, int((first + (i * 2)) + 1) >> 10), 0).r);
+        }
+    }
+    return pal;
+}
+
+highp vec4 nshvc_image(inout ivec2 p)
+{
+    if (nshvc_u.i[0].w == 0)
+    {
+        return nshvc_colour;
+    }
+    p = clamp(p, ivec2(0), nshvc_u.i[0].yz - ivec2(1));
+    if (nshvc_u.i[1].x != 0)
+    {
+        uint x = texelFetch(nshvc_index, p, 0).x;
+        highp vec4 _767;
+        if (x != 0u)
+        {
+            _767 = vec4(texelFetch(nshvc_palette, ivec2(int(x), nshvc_row_palette()), 0).xyz, 1.0);
+        }
+        else
+        {
+            _767 = vec4(0.0);
+        }
+        return _767;
+    }
+    return texelFetch(nshvc_tex, p, 0);
+}
+
+highp vec4 shade(highp vec2 uv)
+{
+    int param = 0;
+    highp float s = max(nshvc_input(param), 0.5);
+    int param_1 = 1;
+    ivec2 axis = mix(ivec2(1, 0), ivec2(0, 1), bvec2(nshvc_input(param_1) > 0.5));
+    int r = min(int(ceil(2.5 * s)), 128);
+    ivec2 c = ivec2(floor(uv));
+    highp vec3 sum = vec3(0.0);
+    highp float total = 0.0;
+    int _832 = -r;
+    for (int k = _832; k <= r; k++)
+    {
+        ivec2 p = c + (axis * ivec2(k));
+        highp float d = dot((vec2(p) + vec2(0.5)) - uv, vec2(axis));
+        highp float w = exp(((-d) * d) / ((2.0 * s) * s));
+        ivec2 param_2 = p;
+        highp vec4 _871 = nshvc_image(param_2);
+        sum += (_871.xyz * w);
+        total += w;
+    }
+    return vec4(sum / vec3(total), 1.0);
+}
+
+bool nshvc_inside(highp vec2 p)
+{
+    int w = int(nshvc_u.f[1].x);
+    int h = int(nshvc_u.f[1].y);
+    int per = (w + 31) / 32;
+    int x = clamp(int(p.x), 0, w - 1);
+    int y = clamp(int(p.y), 0, h - 1);
+    return ((texelFetch(stun_words, ivec2(int(texelFetch(stun_words, ivec2(int(nshvc_u.i[7].w - 1) & 1023, int(nshvc_u.i[7].w - 1) >> 10), 0).r + uint((y * per) + (x >> 5))) & 1023, int(texelFetch(stun_words, ivec2(int(nshvc_u.i[7].w - 1) & 1023, int(nshvc_u.i[7].w - 1) >> 10), 0).r + uint((y * per) + (x >> 5))) >> 10), 0).r >> uint(x & 31)) & 1u) != 0u;
+}
+
+bool nshvc_region(int mode, bool inside)
+{
+    bool _126 = mode == 3;
+    bool _136;
+    if (!_126)
+    {
+        _136 = (mode == 1) && (!inside);
+    }
+    else
+    {
+        _136 = _126;
+    }
+    bool _145;
+    if (!_136)
+    {
+        _145 = (mode == 2) && inside;
+    }
+    else
+    {
+        _145 = _136;
+    }
+    return _145;
+}
+
+highp vec4 nshvc_texel(highp sampler2D t, highp vec2 f)
+{
+    return texelFetch(t, clamp(ivec2(floor(f)), ivec2(0), textureSize(t, 0) - ivec2(1)), 0);
+}
+
+uvec3 nshvc_channels(highp vec3 c)
+{
+    return uvec3((clamp(c, vec3(0.0), vec3(1.0)) * 255.0) + vec3(0.5));
+}
+
+uvec3 nshvc_dim(uvec3 z, uint b, bvec3 fine)
+{
+    return mix((((((z >> uvec3(3u)) * uvec3(b)) + uvec3(7u)) * uvec3(4370u)) >> uvec3(16u)) << uvec3(3u), (((z * uvec3(b)) + uvec3(7u)) * uvec3(4370u)) >> uvec3(16u), fine);
+}
+
+highp vec4 nshvc_maths(highp vec3 col, inout highp float flag, highp vec2 p, highp vec2 hh)
+{
+    int st = int(nshvc_u.f[1].z);
+    if ((st & 1) == 0)
+    {
+        return vec4(col, flag);
+    }
+    bool subtract = (st & 2) != 0;
+    bool half_ = (st & 4) != 0;
+    bool use_fixed = (st & 8) != 0;
+    bool hires = (st & 32768) != 0;
+    bool even = (st & 8192) != 0;
+    int bright = 15 - ((st >> 9) & 15);
+    int fixed_ = int(nshvc_u.f[1].w);
+    highp vec2 f = gl_FragCoord.xy;
+    highp vec4 aux = vec4(0.0);
+    bool _345 = (st & 16384) != 0;
+    bool _360;
+    if (_345)
+    {
+        highp vec2 _349;
+        if (even)
+        {
+            _349 = p - vec2(1.0, 0.0);
+        }
+        else
+        {
+            _349 = p;
+        }
+        highp vec2 param = _349;
+        _360 = nshvc_inside(param);
+    }
+    else
+    {
+        _360 = _345;
+    }
+    bool inside = _360;
+    int param_1 = (st >> 5) & 3;
+    bool param_2 = inside;
+    bool clip = nshvc_region(param_1, param_2);
+    int param_3 = (st >> 7) & 3;
+    bool param_4 = inside;
+    bool prevent = nshvc_region(param_3, param_4);
+    if (even)
+    {
+        highp vec2 param_5 = f + hh;
+        aux = nshvc_texel(nshvc_aux, param_5);
+        flag = aux.w;
+    }
+    bool maths = (((st & 16) != 0) && (flag >= 0.5)) && (!prevent);
+    uvec3 _401;
+    if (clip)
+    {
+        _401 = uvec3(0u);
+    }
+    else
+    {
+        highp vec3 param_6 = col;
+        _401 = nshvc_channels(param_6);
+    }
+    uvec3 c = _401;
+    highp vec4 other = vec4(0.0);
+    bool transparent = false;
+    if ((!maths) && (bright == 15))
+    {
+        return vec4(vec3(c) / vec3(255.0), 1.0);
+    }
+    if (maths && (!use_fixed))
+    {
+        if (even)
+        {
+            other = vec4(aux.xyz, 1.0);
+            highp vec2 param_7 = f + (hh * 2.0);
+            transparent = nshvc_texel(nshvc_sub, param_7).w < 0.5;
+        }
+        else
+        {
+            highp vec2 _456;
+            if (hires)
+            {
+                _456 = f + hh;
+            }
+            else
+            {
+                _456 = f;
+            }
+            highp vec2 param_8 = _456;
+            other = nshvc_texel(nshvc_sub, param_8);
+            transparent = other.w < 0.5;
+        }
+    }
+    uvec3 z = c - (c >> uvec3(5u));
+    bvec3 fine = notEqual((z & uvec3(7u)), uvec3(0u));
+    if (maths)
+    {
+        bool halve = half_ && (!clip);
+        uvec3 y;
+        if (use_fixed)
+        {
+            y = uvec3(uint(fixed_ & 31), uint((fixed_ >> 5) & 31), uint((fixed_ >> 10) & 31)) << uvec3(3u);
+        }
+        else
+        {
+            if (transparent)
+            {
+                y = uvec3(uint(fixed_ & 31), uint((fixed_ >> 5) & 31), uint((fixed_ >> 10) & 31)) << uvec3(3u);
+                halve = false;
+            }
+            else
+            {
+                highp vec3 param_9 = other.xyz;
+                uvec3 oc = nshvc_channels(param_9);
+                y = oc - (oc >> uvec3(5u));
+                fine = notEqual((mix(uvec3(0u), uvec3(1u), fine) | mix(uvec3(0u), uvec3(1u), notEqual((y & uvec3(7u)), uvec3(0u)))), uvec3(0u));
+            }
+        }
+        if (subtract)
+        {
+            z = mix(uvec3(0u), uvec3(1u), greaterThan(z, y)) * (z - y);
+        }
+        else
+        {
+            z += y;
+        }
+        if (halve)
+        {
+            z = mix((z >> uvec3(4u)) << uvec3(3u), z >> uvec3(1u), fine);
+        }
+        z = min(z, uvec3(248u));
+    }
+    if (bright != 15)
+    {
+        uint sub = uint(st >> 16) & 255u;
+        uvec3 param_10 = z;
+        uint param_11 = uint(bright);
+        bvec3 param_12 = fine;
+        uvec3 lo = nshvc_dim(param_10, param_11, param_12);
+        if (sub != 0u)
+        {
+            uvec3 _608;
+            if (bright == 14)
+            {
+                _608 = z;
+            }
+            else
+            {
+                uvec3 param_13 = z;
+                uint param_14 = uint(bright) + 1u;
+                bvec3 param_15 = fine;
+                _608 = nshvc_dim(param_13, param_14, param_15);
+            }
+            uvec3 hi = _608;
+            lo += ((((hi - lo) * uvec3(sub)) + uvec3(128u)) >> uvec3(8u));
+        }
+        z = lo;
+    }
+    uvec3 r = z + (z >> uvec3(5u));
+    return vec4(vec3(r) / vec3(255.0), 1.0);
+}
+
+void main()
+{
+    if (any(lessThan(stun_clip, vec3(0.0)))) discard;
+    highp vec2 param = nshvc_p;
+    highp vec2 hh = nshvc_half(param);
+    highp vec2 param_1 = nshvc_uv;
+    highp vec4 c = shade(param_1);
+    int n = int((clamp(c.w, 0.0, 1.0) * nshvc_u.f[0].z) + 0.5);
+    if (n <= 0)
+    {
+        discard;
+    }
+    int _920;
+    if (n >= 31)
+    {
+        _920 = -1;
+    }
+    else
+    {
+        _920 = int((1u << uint(n)) - 1u);
+    }
+    gl_SampleMask[0] = _920;
+    highp vec3 param_2 = clamp(c.xyz, vec3(0.0), vec3(1.0));
+    highp float param_3 = nshvc_u.f[3].x;
+    highp vec2 param_4 = nshvc_p;
+    highp vec2 param_5 = hh;
+    highp vec4 _948 = nshvc_maths(param_2, param_3, param_4, param_5);
+    nshvc_out = _948;
+}
+
