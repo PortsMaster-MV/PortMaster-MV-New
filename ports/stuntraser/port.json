@@ -11,7 +11,7 @@
     "porter": [
       "mtoensing"
     ],
-    "desc": "Native Stunt Race FX port targeting 60 FPS with scaling to fill widescreen displays. Includes smoother course selection and optimized forest rendering on King’s Forest. Requires your own USA Rev 1 ROM.",
+    "desc": "Native port of the SNES game Stunt Race FX, targeting 60 FPS with scaling to fill widescreen displays. Includes smoother course selection and optimized forest rendering on King’s Forest. Requires your own USA Rev 1 ROM.",
     "desc_md": null,
     "inst": "Copy your own Stunt Race FX (USA) (Rev 1) .sfc or .smc ROM into ports/stuntraser. SHA-1: 781e376ff453a83c7bcf72339abe6b842efd9c86. Game data is extracted locally on first launch.",
     "inst_md": null,
