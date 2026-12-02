@@ -1,4 +1,4 @@
-#version 320 es
+#version 310 es
 precision mediump float;
 precision highp int;
 
@@ -22,10 +22,10 @@ layout(binding = 8) uniform highp sampler2DArray ta0;
 layout(binding = 9) uniform highp sampler2DArray ta1;
 layout(binding = 10) uniform highp sampler2DArray ta2;
 
-layout(location = 2) in highp vec2 v_p_raw;
-#define v_p (v_p_raw * gl_FragCoord.w)
+in highp vec2 stun_varying_2;
+#define v_p (stun_varying_2 * gl_FragCoord.w)
 layout(location = 1) flat in uvec3 v_s;
-layout(location = 0) in highp vec2 v_t;
+in highp vec2 stun_varying_0;
 layout(location = 0) out highp vec4 o;
 
 highp vec2 nshvc_half(highp vec2 p)
@@ -371,7 +371,7 @@ void main()
     uint pal = v_s.z;
     ivec2 last = (ivec2(int(v_s.y & 65535u), int(v_s.y >> uint(16))) * ivec2(s)) - ivec2(1);
     highp vec4 acc = vec4(0.0);
-    highp vec2 param_2 = v_t;
+    highp vec2 param_2 = stun_varying_0;
     ivec2 param_3;
     highp vec2 param_4;
     sharp(param_2, param_3, param_4);

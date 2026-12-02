@@ -1,4 +1,4 @@
-#version 320 es
+#version 310 es
 #ifdef GL_ARB_shader_draw_parameters
 #extension GL_ARB_shader_draw_parameters : enable
 #endif
@@ -28,9 +28,9 @@ layout(binding = 12) uniform highp sampler2D taux;
 #else
 uniform int SPIRV_Cross_BaseInstance;
 #endif
-layout(location = 0) out vec2 v_t;
+out vec2 stun_varying_0;
 layout(location = 1) flat out uvec3 v_s;
-layout(location = 2) out vec2 v_p;
+out vec2 stun_varying_2;
 
 uint word(int k)
 {
@@ -165,14 +165,14 @@ void main()
         }
         t.y = top - t.y;
     }
-    v_t = t * float(u.i[0].z);
+    stun_varying_0 = t * float(u.i[0].z);
     int param_13 = k + 4;
     v_s = uvec3(n, size, word(param_13));
-    v_p = p;
+    stun_varying_2 = p;
     vec2 param_14 = p;
     float param_15 = u.f[4][int((n >> uint(19)) & 3u)];
     gl_Position = clip_at(param_14, param_15);
     gl_Position.z = 2.0 * gl_Position.z - gl_Position.w;
-    v_p *= gl_Position.w;
+    stun_varying_2 *= gl_Position.w;
 }
 

@@ -1,4 +1,4 @@
-#version 320 es
+#version 310 es
 
 layout(binding = 0, std140) uniform D
 {
@@ -20,9 +20,9 @@ layout(binding = 10) uniform highp sampler2DArray ta2;
 layout(binding = 11) uniform highp sampler2D tsub;
 layout(binding = 12) uniform highp sampler2D taux;
 
-layout(location = 2) out vec2 v_p;
-layout(location = 0) out vec2 v_uv;
-layout(location = 1) out vec4 v_colour;
+out vec2 stun_varying_2;
+out vec2 stun_varying_0;
+out vec4 stun_varying_1;
 
 vec2 corner(int i)
 {
@@ -128,16 +128,16 @@ void main()
         _259 = pb + (along * 0.5);
     }
     vec2 p = _259 + (across * (k.y - 0.5));
-    v_p = p * u.f[6].xy;
+    stun_varying_2 = p * u.f[6].xy;
     int param_7 = e + 2;
-    vec2 param_8 = v_p;
+    vec2 param_8 = stun_varying_2;
     float param_9 = mix(u.f[6].z, u.f[6].w, wordf(param_7));
     gl_Position = clip_at(param_8, param_9) * w;
     int param_10 = e + 4;
     int param_11 = e + 5;
-    v_uv = vec2(wordf(param_10), wordf(param_11));
-    v_colour = vec4(float((c >> uint(16)) & 255u), float((c >> uint(8)) & 255u), float(c & 255u), float(c >> uint(24))) / vec4(255.0);
+    stun_varying_0 = vec2(wordf(param_10), wordf(param_11));
+    stun_varying_1 = vec4(float((c >> uint(16)) & 255u), float((c >> uint(8)) & 255u), float(c & 255u), float(c >> uint(24))) / vec4(255.0);
     gl_Position.z = 2.0 * gl_Position.z - gl_Position.w;
-    v_p *= gl_Position.w;
+    stun_varying_2 *= gl_Position.w;
 }
 

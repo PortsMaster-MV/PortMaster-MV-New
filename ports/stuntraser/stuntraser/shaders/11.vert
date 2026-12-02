@@ -1,4 +1,4 @@
-#version 320 es
+#version 310 es
 
 layout(binding = 0, std140) uniform D
 {
@@ -20,7 +20,7 @@ layout(binding = 10) uniform highp sampler2DArray ta2;
 layout(binding = 11) uniform highp sampler2D tsub;
 layout(binding = 12) uniform highp sampler2D taux;
 
-layout(location = 0) out vec2 v_uv;
+out vec2 stun_varying_0;
 
 vec2 corner(int i)
 {
@@ -79,7 +79,7 @@ void main()
     vec2 a = u.f[4].xy;
     vec2 b = u.f[4].zw;
     vec2 c = u.f[5].xy;
-    v_uv = k * vec2(u.i[0].xy);
+    stun_varying_0 = k * vec2(u.i[0].xy);
     vec2 param_1 = (a + ((b - a) * k.x)) + ((c - a) * k.y);
     gl_Position = clip_at_target(param_1);
     gl_Position.z = 2.0 * gl_Position.z - gl_Position.w;

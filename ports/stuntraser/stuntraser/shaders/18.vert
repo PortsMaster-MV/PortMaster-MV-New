@@ -1,4 +1,4 @@
-#version 320 es
+#version 310 es
 
 layout(binding = 0, std140) uniform D
 {

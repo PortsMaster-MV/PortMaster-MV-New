@@ -1,4 +1,5 @@
-#version 320 es
+#version 310 es
+#extension GL_OES_sample_variables : require
 precision mediump float;
 precision highp int;
 
@@ -16,10 +17,10 @@ layout(binding = 5) uniform highp usampler2D nshvc_index;
 layout(binding = 3) uniform highp sampler2D nshvc_palette;
 layout(binding = 2) uniform highp sampler2D nshvc_tex;
 
-layout(location = 2) in highp vec2 nshvc_p_raw;
-#define nshvc_p (nshvc_p_raw * gl_FragCoord.w)
-layout(location = 1) in highp vec4 nshvc_colour;
-layout(location = 0) in highp vec2 nshvc_uv;
+in highp vec2 stun_varying_2;
+#define nshvc_p (stun_varying_2 * gl_FragCoord.w)
+in highp vec4 stun_varying_1;
+in highp vec2 stun_varying_0;
 layout(location = 0) out highp vec4 nshvc_out;
 
 highp vec2 nshvc_half(highp vec2 p)
@@ -58,7 +59,7 @@ highp vec4 nshvc_image(inout ivec2 p)
 {
     if (nshvc_u.i[0].w == 0)
     {
-        return nshvc_colour;
+        return stun_varying_1;
     }
     p = clamp(p, ivec2(0), nshvc_u.i[0].yz - ivec2(1));
     if (nshvc_u.i[1].x != 0)
@@ -373,7 +374,7 @@ void main()
 {
     highp vec2 param = nshvc_p;
     highp vec2 hh = nshvc_half(param);
-    highp vec2 param_1 = nshvc_uv;
+    highp vec2 param_1 = stun_varying_0;
     highp vec4 c = shade(param_1);
     int n = int((clamp(c.w, 0.0, 1.0) * nshvc_u.f[0].z) + 0.5);
     if (n <= 0)

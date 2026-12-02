@@ -1,9 +1,9 @@
-#version 320 es
+#version 310 es
 #ifdef GL_ARB_shader_draw_parameters
 #extension GL_ARB_shader_draw_parameters : enable
 #endif
 
-layout(location = 15) out highp vec3 stun_clip;
+out highp vec3 stun_varying_15;
 
 layout(binding = 0, std140) uniform D
 {
@@ -30,9 +30,9 @@ layout(binding = 12) uniform highp sampler2D taux;
 #else
 uniform int SPIRV_Cross_BaseInstance;
 #endif
-layout(location = 0) out vec2 v_uv;
-layout(location = 2) out vec2 v_p;
-layout(location = 1) out vec4 v_colour;
+out vec2 stun_varying_0;
+out vec2 stun_varying_2;
+out vec4 stun_varying_1;
 
 uint mesh_word(int k)
 {
@@ -151,15 +151,15 @@ void main()
     vec4 g = _387;
     g.w = Z;
     gl_Position = g;
-    stun_clip[0] = Z - near;
-    stun_clip[1] = dz;
-    stun_clip[2] = ((dmax - da) * Z) + db;
+    stun_varying_15[0] = Z - near;
+    stun_varying_15[1] = dz;
+    stun_varying_15[2] = ((dmax - da) * Z) + db;
     int param_29 = k + 3;
     int param_30 = k + 4;
-    v_uv = vec2(mesh_float(param_29), mesh_float(param_30));
-    v_p = p;
-    v_colour = vec4(float((c >> uint(16)) & 255u), float((c >> uint(8)) & 255u), float(c & 255u), float(c >> uint(24))) / vec4(255.0);
+    stun_varying_0 = vec2(mesh_float(param_29), mesh_float(param_30));
+    stun_varying_2 = p;
+    stun_varying_1 = vec4(float((c >> uint(16)) & 255u), float((c >> uint(8)) & 255u), float(c & 255u), float(c >> uint(24))) / vec4(255.0);
     gl_Position.z = 2.0 * gl_Position.z - gl_Position.w;
-    v_p *= gl_Position.w;
+    stun_varying_2 *= gl_Position.w;
 }
 

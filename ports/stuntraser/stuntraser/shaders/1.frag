@@ -1,4 +1,5 @@
-#version 320 es
+#version 310 es
+#extension GL_OES_sample_variables : require
 precision mediump float;
 precision highp int;
 
@@ -22,9 +23,9 @@ layout(binding = 8) uniform highp sampler2DArray ta0;
 layout(binding = 9) uniform highp sampler2DArray ta1;
 layout(binding = 10) uniform highp sampler2DArray ta2;
 
-layout(location = 2) in highp vec2 v_p_raw;
-#define v_p (v_p_raw * gl_FragCoord.w)
-layout(location = 0) in highp vec2 v_t;
+in highp vec2 stun_varying_2;
+#define v_p (stun_varying_2 * gl_FragCoord.w)
+in highp vec2 stun_varying_0;
 layout(location = 3) flat in ivec2 v_o;
 layout(location = 0) out highp vec4 o;
 layout(location = 1) flat in uvec2 v_e;
@@ -393,7 +394,7 @@ void main()
     highp vec2 param_1 = v_p;
     int prow = row_palette(param_1);
     highp vec4 acc = vec4(0.0);
-    highp vec2 param_2 = v_t;
+    highp vec2 param_2 = stun_varying_0;
     ivec2 param_3;
     highp vec2 param_4;
     sharp(param_2, param_3, param_4);

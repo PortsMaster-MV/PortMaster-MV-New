@@ -1,4 +1,5 @@
-#version 320 es
+#version 310 es
+#extension GL_OES_sample_variables : require
 precision mediump float;
 precision highp int;
 
@@ -30,9 +31,9 @@ layout(binding = 9) uniform highp sampler2DArray ta1;
 layout(binding = 10) uniform highp sampler2DArray ta2;
 layout(binding = 7) uniform highp usampler2D ti2;
 
-layout(location = 1) in highp vec2 v_p_raw;
-#define v_p (v_p_raw * gl_FragCoord.w)
-layout(location = 0) in highp vec2 v_t;
+in highp vec2 stun_varying_1;
+#define v_p (stun_varying_1 * gl_FragCoord.w)
+in highp vec2 stun_varying_0;
 layout(location = 0) out highp vec4 o;
 
 highp vec2 nshvc_half(highp vec2 p)
@@ -990,13 +991,13 @@ void main()
     highp vec2 hh = nshvc_half(param);
     highp vec2 param_1 = v_p;
     highp vec2 extra = row_step(param_1) - vec2(u.f[4].y, u.f[5].y);
-    highp vec2 dx = dFdx(v_t) + (extra * dFdx(v_p.y));
-    highp vec2 dy = dFdy(v_t) + (extra * dFdy(v_p.y));
+    highp vec2 dx = dFdx(stun_varying_0) + (extra * dFdx(v_p.y));
+    highp vec2 dy = dFdy(stun_varying_0) + (extra * dFdy(v_p.y));
     highp float lx = length(dx);
     highp float ly = length(dy);
     highp vec4 acc = vec4(0.0);
     int param_2 = int(floor(v_p.y));
-    highp vec2 t = v_t + m7_line_round(param_2);
+    highp vec2 t = stun_varying_0 + m7_line_round(param_2);
     bool _2371 = u.i[7].x != 0;
     bool _2378;
     if (_2371)

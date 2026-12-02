@@ -1,4 +1,4 @@
-#version 320 es
+#version 310 es
 #ifdef GL_ARB_shader_draw_parameters
 #extension GL_ARB_shader_draw_parameters : enable
 #endif

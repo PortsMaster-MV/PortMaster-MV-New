@@ -1,4 +1,4 @@
-#version 320 es
+#version 310 es
 precision mediump float;
 precision highp int;
 
@@ -22,13 +22,13 @@ layout(binding = 10) uniform highp sampler2DArray ta2;
 layout(binding = 11) uniform highp sampler2D tsub;
 layout(binding = 12) uniform highp sampler2D taux;
 
-layout(location = 0) in highp vec2 v_uv;
+in highp vec2 stun_varying_0;
 layout(location = 0) out highp vec4 o;
 
 void main()
 {
     ivec2 last = u.i[0].xy - ivec2(1);
-    highp vec2 f = v_uv - vec2(0.5);
+    highp vec2 f = stun_varying_0 - vec2(0.5);
     highp vec2 b = floor(f);
     highp vec2 t = f - b;
     highp vec4 acc = vec4(0.0);
