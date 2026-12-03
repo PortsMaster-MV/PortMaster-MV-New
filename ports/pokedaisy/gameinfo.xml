@@ -8,7 +8,6 @@
     <publisher>PokeDaisy</publisher>
     <genre>Utility</genre>
     <image>./pokedaisy/screenshot.png</image>
-    <thumbnail>./pokedaisy/cover.png</thumbnail>
-    <marquee>./pokedaisy/marquee.png</marquee>
+    <releasedate>20261006T000000</releasedate>
   </game>
 </gameList>

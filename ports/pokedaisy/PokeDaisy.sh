@@ -1,6 +1,4 @@
 #!/bin/bash
-# PokeDaisy as a PortMaster port. Games go in pokedaisy/roms/ or the firmware's own ROM folders.
-
 XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
 
 if [ -d "/opt/system/Tools/PortMaster/" ]; then
@@ -21,7 +19,8 @@ get_controls
 
 # shellcheck disable=SC2154
 GAMEDIR="/$directory/ports/pokedaisy"
-cd "$GAMEDIR" || exit 1
+cd "$GAMEDIR"
+# roms/ is where the README tells players to put their games, so it has to exist before the first start.
 mkdir -p roms saves states
 
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
