@@ -20,7 +20,7 @@ Check this before you start, not before you submit. A port that breaks any of th
 - Original games may share mechanics and genre with another game, but not its name, logo, characters, art, music, sound or interface. "Inspired by <game>" is the only allowed mention.
 
 **Which repo**
-- Decomps, and ports of Nintendo, Capcom or other actively marketed brands, recently delisted games, or anything the crew can't agree on, go to multiverse: fork [PortMaster-MV-New](https://github.com/PortsMaster-MV/PortMaster-MV-New) instead of this repo. The crew decides, not the porter.
+- Decomps, and ports of Nintendo, Capcom or other actively marketed brands, recently delisted games, or anything the crew can't agree on, go to multiverse: this repo. Everything else goes to [PortMaster-New](https://github.com/PortsMaster/PortMaster-New). The crew decides, not the porter.
 
 PortMaster complies with takedown requests; a removed port is never re-added in any form. If you're not sure your port qualifies, ask in the [PortMaster Discord](https://discord.gg/eqjK6yNQS4) before you start.
 
@@ -45,7 +45,7 @@ AI assistants are fine for porting, explaining an error or drafting a README sec
 
 The full repository is large, so check out only your port with `tools/pmsetup.sh`.
 
-1. Fork [PortMaster-New](https://github.com/PortsMaster/PortMaster-New), or [PortMaster-MV-New](https://github.com/PortsMaster-MV/PortMaster-MV-New) for a multiverse port (see [Which repo](#what-may-be-ported)). In your fork's settings, disable GitHub Actions.
+1. Fork this repo, [PortMaster-MV-New](https://github.com/PortsMaster-MV/PortMaster-MV-New) (check [Which repo](#what-may-be-ported) first; most ports belong in [PortMaster-New](https://github.com/PortsMaster/PortMaster-New)). In your fork's settings, disable GitHub Actions.
 2. Download [`tools/pmsetup.sh`](tools/pmsetup.sh):
 
    ```bash
@@ -56,7 +56,7 @@ The full repository is large, so check out only your port with `tools/pmsetup.sh
 3. Run it with your fork's URL, a branch name, a local folder name and the path of your port:
 
    ```bash
-   PM_REPO=git@github.com:yourname/PortMaster-New.git ./pmsetup.sh yourportname yourportname_repo ports/yourportname/
+   PM_REPO=git@github.com:yourname/PortMaster-MV-New.git ./pmsetup.sh yourportname yourportname_repo ports/yourportname/
    ```
 
    This clones only your port's folder plus `tools/`, `releases/` and the top-level files, and creates a branch for your port (one branch per port, never your fork's default branch). If your port needs a runtime, add the runtime's path as an extra argument.
