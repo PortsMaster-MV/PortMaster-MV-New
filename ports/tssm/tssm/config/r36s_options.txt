@@ -1,0 +1,12 @@
+fps_cap=30
+resolution=640x528
+draw_distance=short
+show_fps=0
+logs=0
+btn_jump=A
+btn_attack=B
+btn_bash=X
+btn_action=Y
+btn_camera=L2
+btn_guitar=R2
+btn_upgrades=R1
