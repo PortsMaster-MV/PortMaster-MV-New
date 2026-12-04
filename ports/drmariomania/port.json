@@ -1,0 +1,41 @@
+{
+    "version": 4,
+    "name": "drmariomania.zip",
+    "items": [
+        "Dr Mario Mania.sh",
+        "drmariomania"
+    ],
+    "items_opt": null,
+    "attr": {
+        "title": "Dr. Mario Mania",
+        "porter": [
+            "Lamor26"
+        ],
+        "desc": "Dr. Mario Mania is a 100% unofficial fan-game based on the Dr. Mario series. Eliminate all viruses in the jar with falling pills, using a hold slot, custom colours, local multiplayer for up to 4 players, a level editor and several gameplay styles.",
+        "desc_md": null,
+        "inst": "Ready to run. No additional files needed.",
+        "inst_md": null,
+        "genres": [
+            "puzzle"
+        ],
+        "image": {},
+        "rtr": true,
+        "exp": false,
+        "runtime": [
+            "godot_4.3.mono.squashfs",
+            "dotnet-8.0.12.squashfs",
+            "weston_pkg_0.2.squashfs"
+        ],
+        "store": [
+            {
+                "name": "itch.io",
+                "gameurl": "https://toadfangames.itch.io/dr-mario-mania",
+                "developerurl": ""
+            }
+        ],
+        "availability": "full",
+        "reqs": [],
+        "arch": [],
+        "min_glibc": ""
+    }
+}

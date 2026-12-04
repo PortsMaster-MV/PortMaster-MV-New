@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./Dr Mario Mania.sh</path>
+    <name>Dr. Mario Mania</name>
+    <desc>Dr. Mario Mania is a 100% unofficial fan-game based on the Dr. Mario series. Eliminate all viruses in the jar with falling pills, using a hold slot, custom colours, local multiplayer for up to 4 players, a level editor and several gameplay styles.</desc>
+    <releasedate>20250726T000000</releasedate>
+    <developer>Toadfan</developer>
+    <publisher>Toadfan</publisher>
+    <genre>Puzzle</genre>
+    <image>./drmariomania/cover.png</image>
+  </game>
+</gameList>
