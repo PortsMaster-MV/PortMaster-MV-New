@@ -40,6 +40,4 @@ BIN="stuntraser.${DEVICE_ARCH}"
 $GPTOKEYB "$BIN" &
 pm_platform_helper "$GAMEDIR/$BIN"
 "./$BIN" "$@"
-status=$?
 pm_finish
-exit "$status"
