@@ -1,0 +1,7 @@
+Stuntraser corresponding source:
+https://github.com/mtoensing/stuntraser-fork
+Clone using git clone --recurse-submodules (the native game is part of this fork and NativeSHVC is pinned).
+Build instructions: README.md. Local integration: AGPL-3.0, see licenses/LICENSE.
+NativeSHVC: jeff-strutb/nativeshvc (AGPL-3.0), see licenses/NOTICE.
+Native Stunt Race FX: jeff-strutb/stuntracefx (CC0), see licenses/stuntracefx-CC0.txt.
+Game ROM and extracted game data are not included.

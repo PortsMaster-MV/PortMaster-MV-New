@@ -1,0 +1,3 @@
+Provide your own Stunt Race FX (USA) (Rev 1) .sfc/.smc.
+SHA-1: 781e376ff453a83c7bcf72339abe6b842efd9c86
+No ROM or extracted game data is distributed with this port.

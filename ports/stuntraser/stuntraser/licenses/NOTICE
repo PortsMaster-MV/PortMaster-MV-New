@@ -1,0 +1,20 @@
+nativeshvc: a native Super Nintendo for decompiled games
+Copyright (C) 2026 Jeffrey Wilbur
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU Affero General Public License as published by the Free Software Foundation, version 3
+of the License. See LICENSE for the full text.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU Affero General Public License for more details.
+
+Any distribution of this program or a work based on it, and any modified version made
+available to users over a network, must keep this notice and the copyright line above, and
+must offer the complete corresponding source code under the same licence.
+
+The controller layouts in src/host/common/pad_db_windows.h and pad_db_linux.h come from
+SDL_GameControllerDB (https://github.com/mdqinc/SDL_GameControllerDB), under the zlib licence:
+Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>. This software is provided as-is, without any
+express or implied warranty; it may be altered and redistributed provided its origin is not
+misrepresented and this notice is kept.
