@@ -7,7 +7,7 @@ For the CD soundtrack, download the DLC here: https://mmr.quarkrobot.com/manual/
 
 ## Controls
 
-**NOTE:** you can change controls in the options (cog) menu, but you must **plug in a mouse to assign the gamepad inputs.**
+**NOTE:** you can change controls in the options (cog) menu; use the right stick as a mouse to assign the gamepad inputs.
 
 | Button | Action                                 |
 |--------|----------------------------------------|
@@ -17,6 +17,9 @@ For the CD soundtrack, download the DLC here: https://mmr.quarkrobot.com/manual/
 | B      | Pick up/drop tool                      |
 | X      | Use tool                               |
 | R1     | Use bomb                               |
+| RSTICK | Mouse pointer                          |
+| R2, R3 | Left click                             |
+| L1     | Right click                            |
 | L2     | Lose a life and restart                |
 | SELECT | In-game menu                           |
 

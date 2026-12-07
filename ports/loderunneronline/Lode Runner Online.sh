@@ -50,7 +50,11 @@ if [[ $isitarkos == *"ArkOS"* ]]; then
   $ESUDO perfnorm
 fi
 
-$GPTOKEYB2 "mono" &
+if [ "${DISPLAY_WIDTH:-640}" -gt 1280 ]; then
+  sed -i "s/^deadzone_scale = .*/deadzone_scale = 18/" "$GAMEDIR/loderunneronline.ini"
+fi
+
+$GPTOKEYB2 "mono" -c "$GAMEDIR/loderunneronline.ini" &
 pm_platform_helper "$monodir/bin/mono"
 $TASKSET mono LODERUNN.exe
 
