@@ -1,0 +1,27 @@
+================================================================================
+PROJECT LICENSE PROOF (PORTMASTER / DR. MARIO MANIA)
+================================================================================
+
+SOURCE: Comment Thread (Online Platform)
+LICENSOR (Author): Toadfan
+LICENSEE: RetroPort (PortMaster Community)
+TARGET PROJECT: Porting the game "Dr. Mario Mania" for ARM Linux Handhelds
+
+--------------------------------------------------------------------------------
+1. REQUEST BY RETROPORT:
+--------------------------------------------------------------------------------
+"Hey. I'm part of the PortMaster community, where we bring games to ARM Linux handhelds. I'm working on porting Dr. Mario Mania.
+
+To make installation seamless for players, I'd like to ask if you'd be open to granting permission to include the game files in the port package. There is strictly no profit or taking credit involved.
+
+If that's okay with you, a quick reply to this comment giving your permission is all that's needed. :)"
+
+--------------------------------------------------------------------------------
+2. GRANTED PERMISSION BY TOADFAN:
+--------------------------------------------------------------------------------
+"Cool, go ahead! :) All I ask is that you provide a link to either the game's itch page or GitHub repo on the port's page."
+
+================================================================================
+NOTE ON EVIDENCE PRESERVATION:
+This text serves as readable documentation in the repository. The associated 
+original screenshot image should also be kept in the archive as visual proof.
