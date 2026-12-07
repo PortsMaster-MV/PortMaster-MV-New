@@ -31,7 +31,7 @@ $ESUDO umount "$monofile" || true
 $ESUDO mount "$monofile" "$monodir"
 
 # Setup savedir
-bind_directories ~/.local/share/Lode\ Runner\ Online "$GAMEDIR/savedata"
+bind_directories "$XDG_DATA_HOME/Lode Runner Online" "$GAMEDIR/savedata"
 
 # The FNA in dlls/ and the runtime's assemblies replace the game's bundled ones
 rm -f System*.dll mscorlib.dll FNA.dll Mono.*.dll
