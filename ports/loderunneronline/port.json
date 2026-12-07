@@ -14,7 +14,7 @@
     ],
     "desc": "A fan-made cross-platform clone of Lode Runner Online: The Mad Monks' Revenge.",
     "desc_md": null,
-    "inst": "You can change controls in the options (cog) menu, but you must **plug in a mouse to assign the gamepad inputs.**\n\nFor the CD soundtrack, download the DLC here: https://mmr.quarkrobot.com/manual/get-started#soundtrack -- place the LR_AUDIO.PRS file in the port's gamedata/DATA folder.",
+    "inst": "You can change controls in the options (cog) menu, but you must plug in a mouse to assign the gamepad inputs. For the CD soundtrack, download LR_AUDIO.PRS from https://mmr.quarkrobot.com/manual/get-started#soundtrack and place it in the port's gamedata/DATA folder.",
     "inst_md": "You can change controls in the options (cog) menu, but you must **plug in a mouse to assign the gamepad inputs.**\n\nFor the CD soundtrack, download the DLC here: [https://mmr.quarkrobot.com/manual/get-started#soundtrack](https://mmr.quarkrobot.com/manual/get-started#soundtrack) -- place the `LR_AUDIO.PRS` file in the port's `savadata` folder.",
     "genres": [
       "platformer",
@@ -34,7 +34,6 @@
     "availability": "full",
     "reqs": [],
     "arch": [],
-    "min_glibc": "",
-    "igdb_id": 72299
+    "min_glibc": ""
   }
 }
