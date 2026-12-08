@@ -1,7 +1,1 @@
-{
-    "save_dir" : "savedata",
-    "apk_path" : "zeldadoi.port",
-    "show_cursor" : false,
-    "disable_controller" : false,
-    "force_platform" : "os_windows"
-}
+{"apk_path": "zeldadoi.port", "force_platform": "os_android", "save_dir": "saves"}

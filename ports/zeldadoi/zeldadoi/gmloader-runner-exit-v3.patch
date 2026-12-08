@@ -1,0 +1,13 @@
+--- a/gmloader/classes/RunnerJNILib.cpp
++++ b/gmloader/classes/RunnerJNILib.cpp
+@@ -77,6 +77,10 @@
+ extern int RunnerJNILib_MoveTaskToBackCalled;
+ void RunnerJNILib::MoveTaskToBack(JNIEnv *env, jclass clz)
+ {
++#if defined(__aarch64__)
++    *reinterpret_cast<int32_t *>(New_Room) = -100;
++#else
+     RunnerJNILib_MoveTaskToBackCalled = 1;
++#endif
+     warning("MoveTaskToBack called.\n");
+ }
