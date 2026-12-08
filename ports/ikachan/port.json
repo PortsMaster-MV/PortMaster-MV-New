@@ -1,0 +1,35 @@
+{
+  "version": 4,
+  "name": "ikachan.zip",
+  "items": [
+    "Ikachan.sh",
+    "ikachan"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Ikachan",
+    "porter": [
+      "MassiveBox"
+    ],
+    "desc": "You wake up in an underwater cave. Swim through a dark world of earthquakes and famine, help your fellow creatures, and find a way out.",
+    "desc_md": null,
+    "inst": "Download the original Ikachan v1.5.2 for Windows from https://studiopixel.jp/binaries/ika_1520.zip, then copy the contents of that zip into the gamedata/ folder of this port.",
+    "inst_md": null,
+    "genres": [
+      "action",
+      "adventure",
+      "platformer"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [],
+    "availability": "free",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": "2.34"
+  }
+}
