@@ -1,0 +1,36 @@
+{
+  "version": 4,
+  "name": "paperboat.zip",
+  "items": [
+    "PaperBoat.sh",
+    "paperboat"
+  ],
+  "items_opt": null,
+  "attr": {
+    "title": "PaperBoat",
+    "porter": [
+      "SLAYKIN6_TTV",
+      "monkeyx-net"
+    ],
+    "desc": "PaperBoat is the HarbourMasters PC port of Paper Mario, built from the decompilation, with enhancements such as higher frame rates, widescreen support and mod support.",
+    "desc_md": null,
+    "inst": "Copy your Paper Mario US .z64 rom to ports/paperboat/baseroms. On first launch answer Yes to the prompts to convert it to pm64.o2r, which can take a few minutes.",
+    "inst_md": null,
+    "genres": [
+      "rpg",
+      "adventure"
+    ],
+    "image": {},
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [],
+    "availability": "paid",
+    "reqs": [],
+    "arch": [
+      "aarch64",
+      "x86_64"
+    ],
+    "min_glibc": "2.30"
+  }
+}
