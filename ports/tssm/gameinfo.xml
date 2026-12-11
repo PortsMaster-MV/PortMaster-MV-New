@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./The SpongeBob SquarePants Movie.sh</path>
+    <name>The SpongeBob SquarePants Movie</name>
+    <desc>Join SpongeBob and Patrick on a journey to Shell City to retrieve King Neptune's stolen crown and save Mr. Krabs. Native ARM64 PortMaster port using static recompilation (tssm), SDL2, and OpenGL ES.</desc>
+    <releasedate>20041027T000000</releasedate>
+    <developer>Heavy Iron Studios</developer>
+    <publisher>THQ</publisher>
+    <genre>Action / Adventure</genre>
+    <image>./tssm/cover.png</image>
+  </game>
+</gameList>

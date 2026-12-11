@@ -1,0 +1,34 @@
+{
+  "version": 4,
+  "name": "tssm.zip",
+  "items": [
+    "The SpongeBob SquarePants Movie.sh",
+    "tssm"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "The SpongeBob SquarePants Movie",
+    "porter": [
+      "Blucasd"
+    ],
+    "desc": "Native ARM64 PortMaster port of The SpongeBob SquarePants Movie (GameCube) using static recompilation (tssm), SDL2, and OpenGL ES. Tested on R36S (RK3326 / Mali-G31) with automatic resolution detection.",
+    "desc_md": null,
+    "inst": "Place your own .iso or .rvz disc image inside ports/tssm/gamedata/ and launch the game from Ports. First launch automatically extracts the game files.",
+    "inst_md": null,
+    "genres": [
+      "action",
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [],
+    "availability": "paid",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}
