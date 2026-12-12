@@ -13,6 +13,7 @@ else
 fi
 
 source $controlfolder/control.txt
+[ -f "${controlfolder}/mod_${CFW_NAME}.txt" ] && source "${controlfolder}/mod_${CFW_NAME}.txt"
 source $controlfolder/tasksetter
 
 get_controls
@@ -20,10 +21,7 @@ get_controls
 GAMEDIR="/$directory/ports/loderunneronline"
 cd "$GAMEDIR/gamedata"
 
-# Grab text output...
-$ESUDO chmod 666 /dev/tty0
-printf "\033c" > /dev/tty0
-echo "Loading... Please Wait." > /dev/tty0
+> "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
 # Setup mono
 monodir="$HOME/mono"
@@ -33,17 +31,13 @@ $ESUDO umount "$monofile" || true
 $ESUDO mount "$monofile" "$monodir"
 
 # Setup savedir
-mkdir -p ~/.local/share
-bind_directories ~/.local/share/Lode\ Runner\ Online "$GAMEDIR/savedata"
+bind_directories "$XDG_DATA_HOME/Lode Runner Online" "$GAMEDIR/savedata"
 
-# Remove all the dependencies in favour of system libs - e.g. the included 
-# Custom version of FNA included with patcher- v23, but with VorbisFile-CS added back (from v16)
-# see https://github.com/JohnnyonFlame/FNAHacks/tree/Shipwreck
+# The FNA in dlls/ and the runtime's assemblies replace the game's bundled ones
 rm -f System*.dll mscorlib.dll FNA.dll Mono.*.dll
 
 # Setup path and other environment variables
 export MONO_PATH="$GAMEDIR/dlls"
-#export LD_LIBRARY_PATH="$GAMEDIR/libs:/usr/lib:$LD_LIBRARY_PATH"
 export LD_LIBRARY_PATH="$GAMEDIR/libs:/usr/config/emuelec/lib32:/usr/lib32:$LD_LIBRARY_PATH"
 export PATH="$monodir/bin:$PATH"
 
@@ -56,19 +50,13 @@ if [[ $isitarkos == *"ArkOS"* ]]; then
   $ESUDO perfnorm
 fi
 
-$ESUDO chmod 666 /dev/tty1
-$ESUDO chmod 666 /dev/uinput
+if [ "${DISPLAY_WIDTH:-640}" -gt 1280 ]; then
+  sed -i "s/^deadzone_scale = .*/deadzone_scale = 18/" "$GAMEDIR/loderunneronline.ini"
+fi
 
-$GPTOKEYB "mono" &
-$TASKSET mono LODERUNN.exe 2>&1 | tee /dev/tty0 $GAMEDIR/log.txt
+$GPTOKEYB2 "mono" -c "$GAMEDIR/loderunneronline.ini" &
+pm_platform_helper "$monodir/bin/mono"
+$TASKSET mono LODERUNN.exe
 
-$ESUDO kill -9 $(pidof gptokeyb)
-$ESUDO systemctl restart oga_events &
 $ESUDO umount "$monodir"
-unset LD_LIBRARY_PATH
-
-# Disable console
-printf "\033c" > /dev/tty1
-printf "\033c" > /dev/tty0
-
-
+pm_finish
