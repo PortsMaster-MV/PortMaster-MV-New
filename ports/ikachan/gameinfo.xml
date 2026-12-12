@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./Ikachan.sh</path>
+    <name>Ikachan</name>
+    <desc>You wake up in an underwater cave. Swim through a dark world of earthquakes and famine, help your fellow creatures, and find a way out.</desc>
+    <releasedate>19990418T000000</releasedate>
+    <developer>Daisuke Amaya (Pixel)</developer>
+    <publisher>Pixel</publisher>
+    <genre>Action</genre>
+    <image>./ikachan/cover.png</image>
+  </game>
+</gameList>
