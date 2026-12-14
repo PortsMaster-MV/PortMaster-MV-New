@@ -1,0 +1,5 @@
+Resource/font.ttf is a TrueType conversion of the Fixedsys typeface,
+distributed as freeware with the Ikachan recompilation. It is not part of
+the original Windows release and is used for text rendering in the port.
+
+Source: https://github.com/yughias/Ikachan-Recomp
