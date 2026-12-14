@@ -33,6 +33,8 @@ Game data:
 - Never download or fetch game data. Name exactly one legitimate source (a store, the original disc, the player's own device) in `port.json`, the README and the testing thread. Never mention abandonware or ROM sites, or leaked builds.
 - While the game is sold, fill `port.json`'s `store` field, and the port must work with the version the store sells today. `"rtr": true` only when everything needed ships legally.
 - No workarounds for DRM, licence checks or encryption, and no console keys.
+  - Steam: a port may run the player's Steam files when the game starts without the Steam client (test: a PC without Steam installed), or through a stub that answers as a PC without Steam does: init fails with "Steam is not running", restart-through-Steam is declined, feature calls (achievements, leaderboards, cloud) return nothing. Disclose the stub in the README and ship or link its source. If the game is also sold DRM-free (e.g. GOG), name that store first.
+  - Never: removing SteamStub or CEG (e.g. Steamless), Goldberg or any other Steam emulator, a stub that reports Steam as running, patching ownership, subscription or DLC checks, patching the game so it no longer quits without Steam, faking a logged-in user, or unlocking content.
 
 Where the code comes from:
 - Accepted: open-source games and engines, games whose owner released the source, and clean-room reimplementations written without the original code (e.g. OpenMW).
