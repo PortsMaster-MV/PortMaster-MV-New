@@ -5,7 +5,7 @@
   "items_opt": null,
   "attr": {
     "title": "Ship of Harkinian",
-    "porter": ["beniamino", "monkeyx-net"],
+    "porter": [ "Jeod","beniamino", "monkeyx-net"],
     "desc": "A source port of Ocarina of Time &amp; Master Quest. Ship of Harkinian features extensive and significant enhancements over the original game, such as improved performance, increased frame-rate, native ultra-widescreen support, and extensive mod support (especially compared to emulated versions of the original), among other features.",
     "desc_md": null,
     "inst": "Follow the guide at https://www.shipofharkinian.com/setup-guide for your desired platform to create your oot.o2r and/or oot-mq.o2r files. Once created put in the ports/soh/baseroms folder.",
