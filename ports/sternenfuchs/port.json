@@ -7,7 +7,7 @@
   ],
   "items_opt": [],
   "attr": {
-    "title": "Sternenfuchs",
+    "title": "Sternenfuchs (Starfox)",
     "porter": ["mtoensing"],
     "desc": "ARM64/PortMaster packaging of the open-source Star Fox Enhanced runtime, a fan-made SNES Star Fox/Starwing enhancement. No Nintendo ROM or ROM-derived data is included.",
     "desc_md": null,
