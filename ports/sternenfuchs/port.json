@@ -7,7 +7,7 @@
   ],
   "items_opt": [],
   "attr": {
-    "title": "Sternenfuchs",
+    "title": "Sternenfuchs (Starfox)",
     "porter": ["mtoensing"],
     "desc": "Stable ARM64 port of Star Fox Enhanced for PortMaster. Play the fan-made enhancement of the SNES Star Fox/Starwing using your own compatible ROM. No Nintendo ROM or ROM-derived data is included.",
     "desc_md": null,
