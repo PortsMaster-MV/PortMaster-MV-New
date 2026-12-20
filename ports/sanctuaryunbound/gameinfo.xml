@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gameList>
   <game>
-    <path>./Sanctuary Unbound.sh</path>
-    <name>Sanctuary Unbound</name>
+    <path>./Diablo II - Sanctuary Unbound.sh</path>
+    <name>Diablo II – Sanctuary Unbound</name>
     <desc>An unofficial Diablo II port with local co-op and LAN cross-play. Requires your own Diablo II: Resurrected game data.</desc>
     <image>./sanctuaryunbound/cover.png</image>
     <developer>Blizzard North / Blizzard Entertainment</developer>
