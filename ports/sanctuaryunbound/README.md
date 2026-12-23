@@ -12,11 +12,11 @@ The Sanctuary Unbound fork became public on 14 December 2026. The upstream [sour
 
 ## Compile
 
-Use the [v0.602 source](https://github.com/RoesMeister/sanctuary-unbound/tree/v0.602). The shipped binary was cross-compiled with Zig 0.14.1 targeting `aarch64-linux-gnu.2.31` with ARM64 SDL2 and stripped of debug data. For a native ARM64 Linux build, install Git, CMake 3.16 or later, a C compiler, Make, binutils and the SDL2 development headers. Run these commands on an ARM64 build system with a compatible glibc.
+Use the [v0.603 source](https://github.com/RoesMeister/sanctuary-unbound/tree/v0.603). The shipped binary was cross-compiled with Zig 0.14.1 targeting `aarch64-linux-gnu.2.31` with ARM64 SDL2 and stripped of debug data. For a native ARM64 Linux build, install Git, CMake 3.16 or later, a C compiler, Make, binutils and the SDL2 development headers. Run these commands on an ARM64 build system with a compatible glibc.
 
 ```sh
-# Run from the root of the v0.602 source tree
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DD2_RELEASE_VERSION=v0.602 -DD2_PORTMASTER=ON
+# Run from the root of the v0.603 source tree
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DD2_RELEASE_VERSION=v0.603 -DD2_PORTMASTER=ON
 cmake --build build --target d2port -j2
 strip --strip-debug -o sanctuaryunbound.aarch64 build/d2port
 ```
@@ -48,7 +48,7 @@ Place the executable in the submission's `sanctuaryunbound/` folder next to `mig
 
 ## Multiplayer
 
-LAN is experimental. Players moving far apart may lose sync. If this happens, please include the matching lan-host and lan-guest logs from the game folders.
+LAN is experimental. Use the same version on every device and join before starting. If the game loses sync, please include the matching lan-host and lan-guest logs from the game folders.
 
 Use the same build on all devices. Connect every device before starting. External late join and reconnect are not supported. PvP is experimental.
 
