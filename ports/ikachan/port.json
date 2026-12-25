@@ -13,8 +13,8 @@
     ],
     "desc": "You wake up in an underwater cave. Swim through a dark world of earthquakes and famine, help your fellow creatures, and find a way out.",
     "desc_md": null,
-    "inst": "Download the original Ikachan v1.5.2 for Windows from https://studiopixel.jp/binaries/ika_1520.zip, then copy the contents of that zip into the gamedata/ folder of this port.",
-    "inst_md": null,
+    "inst": "Download Ikachan v1.5.2 for Windows from https://studiopixel.jp/binaries/ika_1520.zip and copy the contents of the ZIP's ikachan/ folder (Pbm/, Pmd/, NPChar.dat, Ikachan.exe, etc.) into ports/ikachan/gamedata/. For example, the .exe will be at ports/ikachan/gamedata/Ikachan.exe.",
+    "inst_md": "Download Ikachan v1.5.2 for Windows from [StudioPixel](https://studiopixel.jp/binaries/ika_1520.zip) and copy the **contents** of the ZIP's `ikachan/` folder (`Pbm/`, `Pmd/`, `NPChar.dat`, `Ikachan.exe`, etc.) into `ports/ikachan/gamedata/`. For example, the `.exe` will be at `ports/ikachan/gamedata/Ikachan.exe`.",
     "genres": [
       "action",
       "adventure",
