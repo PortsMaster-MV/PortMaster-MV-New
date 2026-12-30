@@ -25,7 +25,7 @@ export SDL_GAMECONTROLLERCONFIG=$sdl_controllerconfig
 
 # CD and set log
 cd $GAMEDIR
-> "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
+: > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 $ESUDO chmod +x "$GAMEDIR/soh.elf.${DEVICE_ARCH}"
 
 # Close the menu if open
@@ -36,15 +36,8 @@ sed -i 's/"Menu": *1/"Menu": 0/' shipofharkinian.json
 # SoH 9.3+ extracts roms itself (torch) using the ymls in assets/, so no patcher is needed
 unzip_assets() {
     if [ -f "$GAMEDIR/assets/extractor.zip" ]; then
-        pm_message "Unpacking extractor assets..."
-        if "$controlfolder/7zzs.${DEVICE_ARCH}" x -y "$GAMEDIR/assets/extractor.zip" -o"$GAMEDIR/assets" >/dev/null; then
-            rm -f "$GAMEDIR/assets/extractor.zip"
-        else
-            pm_message "Failed to unpack extractor.zip!"
-            sleep 5
-            pm_finish
-            exit 0
-        fi
+        $LOVE_RUN "$GAMEDIR/extract" --text "Unpacking extractor assets..." --dir "$GAMEDIR/assets" assets/extractor.zip || exit 1
+        rm -f "$GAMEDIR/assets/extractor.zip"
     fi
 }
 
@@ -64,9 +57,6 @@ otr_check() {
     fi
 }
 
-# Temporary swap for rom extraction on <=1GB devices (swap_on/swap_off)
-source "$GAMEDIR/swap.txt"
-
 # --------------------- END FUNCTIONS ---------------------
 
 # Launcher (Love2D): Anchor player name / room ID, frame rate and N64 low-res mode;
@@ -84,8 +74,6 @@ fi
 # Perform functions
 unzip_assets
 otr_check
-swap_on
-trap swap_off EXIT
 
 # torch writes the finished o2r to $TMPDIR before copying it here; /tmp is RAM (tmpfs) on most CFWs
 if [ ${#ROMS[@]} -gt 0 ]; then
@@ -100,7 +88,6 @@ pm_platform_helper "soh.elf.${DEVICE_ARCH}" >/dev/null
 ./soh.elf.${DEVICE_ARCH} "${ROMS[@]}"
 
 # Cleanup
-swap_off
 rm -rf "$GAMEDIR/tmp"
 rm -rf "$GAMEDIR/logs/"
 pm_finish
