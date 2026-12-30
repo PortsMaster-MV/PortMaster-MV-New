@@ -2,7 +2,7 @@
 
 ### Information
 
-Ship of Harkinian was built from GitHub Actions at the [HM64 Autobuild Factory](https://github.com/JeodC/hm64-builder).
+The port was developed by a group of community developers named Harbour Masters. It was first released in March 2022 for Windows, four months after Ocarina of Time's source code was decompiled and released. Since then, Ship of Harkinian has received ports to Linux and macOS, and homebrew ports to Wii U and Nintendo Switch. The title of the project is an allusion to the philosophical thought experiment Ship of Theseus, as well as the name of the King from The Legend of Zelda CD-i games, who was the subject of internet memes.
 
 ### Compatibility
 
