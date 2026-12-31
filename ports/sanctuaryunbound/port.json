@@ -8,8 +8,8 @@
   "items_opt": [],
   "attr": {
     "title": "Diablo II – Sanctuary Unbound",
-    "desc": "An unofficial Diablo II port compatible with Diablo II: Resurrected game data. Play solo, in local co-op, or over LAN with Windows and handheld players.",
-    "inst": "Export game data from your own Battle.net installation of Diablo II: Resurrected. See README.md.",
+    "desc": "An unofficial Diablo II port with local co-op and LAN cross-play. Supports Resurrected or Classic with Lord of Destruction.",
+    "inst": "Supply your own Resurrected export or prepare a Classic data.zip from Diablo II with Lord of Destruction. See README.md.",
     "genres": [
       "action",
       "rpg"
