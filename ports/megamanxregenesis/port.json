@@ -2,7 +2,7 @@
     "version": 4,
     "name": "megamanxregenesis.zip",
     "items": [
-        "Mega Man X regenesis.sh",
+        "Mega Man X Regenesis.sh",
         "megamanxregenesis"
     ],
     "items_opt": null,
@@ -24,7 +24,7 @@
         "exp": false,
         "runtime": [
             "godot_4.7.1.squashfs",
-	    "weston_pkg_0.2.squashfs"
+            "weston_pkg_0.2.squashfs"
         ],
         "store": [
             {
